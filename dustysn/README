@@ -1,3 +1,5 @@
+Here is a guide for how to access dust mass absorption coefficient tables beyond the dustysn default
+
 In adding new dust mass absorption coefficient (kappa) tables to ref_data/dust, there is also a need to add a new dictionary (OPACITY_TABLESET), and a new parameter (opacity_tableset) of the function for calling the MCMC/fitting process, fit_dust_model()
 When calling fit_dust_model, specify opacity_tableset='a string'
 
