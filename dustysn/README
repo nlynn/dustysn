@@ -1,0 +1,16 @@
+In adding new dust mass absorption coefficient (kappa) tables to ref_data/dust, there is also a need to add a new dictionary (OPACITY_TABLESET), and a new parameter (opacity_tableset) of the function for calling the MCMC/fitting process, fit_dust_model()
+When calling fit_dust_model, specify opacity_tableset='a string'
+
+Parts of the OPACITY_TABLESET dictionary: 
+1. file name of the carbon kappa table 
+2. file name of silicate kappa table
+
+The options for opacity_tableset are named and called to according to their contents:
+    'default' is the default that dustysn uses (we found out that silicate is from Bruce Draine, whilst carbon is from an amorphous carbon from Zubko et al. 1996 optical constants)
+    'draine_81' is Bruce Draine's table of coefficients for 81 different radii
+    'draine_pwrs10only' is a whittled down version of Bruce Draine's 81-radii table that contains only radii in microns at neat powers of ten: 1e-3, 1e-2, 1e-1, 1e0, 1e1
+    'zubko_ACAR' is the calculated kappa for ACAR from Zubko et al. 1996 optical constants** 
+    'zubko_ACH2' is the calculated kappa for ACH2 from Zubko et al. 1996 optical constants
+    'zubko_BE' is the calculated kappa for BE from Zubko et al. 1996 optical constants
+
+**How I calculated kappas: implementation of miepython, specifically use of mie.efficiencies_mx, which takes the combined refractive index (m), from n and k, and a size parameter (x), to calculate absorption efficiencies (usually Q_abs) and then calculation of kappa.
