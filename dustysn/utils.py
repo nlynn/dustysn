@@ -18,7 +18,11 @@ data_dir = os.path.join(current_file_dir, 'ref_data')
 OPACITY_TABLESET = {
     'default': dict(filename_carbon='k_Carbon.dat', filename_silicate='k_Silicate.dat'),
     'draine_pwrs10only': dict(filename_carbon='k_graphite_BruceDraine_pwrs10only', filename_silicate='k_silicate_BruceDraine_pwrs10only'),
-    'draine_81': dict(filename_carbon='k_graphite_BruceDraine_81', filename_silicate='k_silicate_BruceDraine_81')
+    'draine_81': dict(filename_carbon='k_graphite_BruceDraine_81', filename_silicate='k_silicate_BruceDraine_81'),
+    'zubko_ACAR': dict(filename_carbon='k_ACAR_zubko', filename_silicate='k_silicate_BruceDraine'), #needs to have infrastructure for independently selecting 
+                                                                                                #carbon and silicate. aka ability to mix and match which carbon, which silicate table to use
+    'zubko_ACH2': dict(filename_carbon='k_ACH2_zubko', filename_silicate='k_silicate_BruceDraine'),
+    'zubko_BE': dict(filename_carbon='k_BE_zubko', filename_silicate='k_silicate_BruceDraine')
 }
 
 def calc_distance(redshift):
